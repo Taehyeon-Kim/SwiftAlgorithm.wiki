@@ -21,6 +21,21 @@
 #### 구간 합을 구할 때
 윈도우를 옮길때마다 구간 합을 구하려고 하면 W(윈도우의 크기)만큼 원소를 모두 더하는 작업을 일반적으로 떠올리게 된다. 이렇게 되면 N개의 원소를 가진 배열에서 W크기의 구간합을 모두 구하려고 한다면 O(N * W)의 시간 복잡도를 가진다. 하지만 슬라이딩 윈도우 알고리즘의 아이디어를 적용하게 된다면 윈도우를 옮길때마다 O(1)에 구간 합을 구할 수 있기 때문에 최종적으로 O(N)의 시간 복잡도가 걸리게 된다.
 
+```swift
+let array = [7, 4, 3, 6, 8, 6, 2, 3, 1]
+let windowSize = 3
+
+var window = array[0..<windowSize].reduce(0, +)
+var answer = window
+
+// 1. Generally
+for i in stride(from: windowSize, to: array.count, by: 1) {
+  window += array[i] - array[i - windowSize]  // 이 곳에서 효율성을 챙기는 것
+  answer = max(answer, window)
+}
+print(answer)
+```
+
 ### 예제
 - [프로그래머스 - 추석 트래픽](https://school.programmers.co.kr/learn/courses/30/lessons/17676)
 - [백준 - 블로그](https://www.acmicpc.net/problem/21921)
