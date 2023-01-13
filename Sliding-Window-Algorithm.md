@@ -23,3 +23,4 @@
 
 ### 예제
 - [프로그래머스 - 추석 트래픽](https://school.programmers.co.kr/learn/courses/30/lessons/17676)
+- [백준 - 블로그](https://www.acmicpc.net/problem/21921)
