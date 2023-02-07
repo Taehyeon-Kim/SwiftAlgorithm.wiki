@@ -1,4 +1,4 @@
-    [문제집 링크](https://www.acmicpc.net/workbook/view/7313)
+[문제집 링크](https://www.acmicpc.net/workbook/view/7313)
 
 | 문제 분류 | 문제 | 문제 제목 | 확인 |
 | :--: | :--: | :--: | :--: |
@@ -17,3 +17,39 @@
 | 기본 문제 | 5014 | [스타트링크](https://www.acmicpc.net/problem/5014) |
 | 기본 문제 | 2468 | [안전 영역](https://www.acmicpc.net/problem/2468) |
 | 기본 문제 | 6593 | [상범 빌딩](https://www.acmicpc.net/problem/6593) |
+
+
+## BFS
+```swift
+// 출처 ㅣ https://velog.io/@aurora_97/%EB%B0%B1%EC%A4%80-1926%EB%B2%88-%EA%B7%B8%EB%A6%BC-Swift
+func bfs(_ sx: Int, _ sy: Int) -> Int {
+    var width = 1
+    arr[sx][sy] = 0
+    
+    let dx = [1,-1,0,0]
+    let dy = [0,0,1,-1]
+    
+    var idx = 0
+    var queue = [(sx,sy)]
+    
+    while queue.count > idx {
+        let (cx,cy) = queue[idx]
+        idx += 1
+        
+        for i in 0..<4 {
+            let nx = cx + dx[i]
+            let ny = cy + dy[i]
+            
+            if (0..<n) ~= nx && (0..<m) ~= ny && arr[nx][ny] == 1{
+                arr[nx][ny] = 0
+                queue.append((nx,ny))
+                width += 1
+            }
+        }
+    }
+
+    return width
+}
+```
+- Swift에서는 Deque 자료구조를 지원하지 않는다. 그렇기 때문에 Queue에서 첫번째 원소를 pop 할 때 시간복잡도가 O(N)이기 때문에 시간 초과가 발생할 가능성이 높다. 따라서 이 부분을 잘 신경써주어야 하는데 index 기법을 많이 사용하는 것 같더라.
+- while문의 조건이 이해가 처음에 안 될 수 있는데 Queue에 더 이상 pop 할 원소가 남아있지 않음을 의미한다고 생각하면 된다. 더 이상 원소를 추가해주는 작업 없이 pop만 하다보면 idx가 큐의 count를 초과하는 경우가 생기는데 이 때 bfs를 종료한다.
